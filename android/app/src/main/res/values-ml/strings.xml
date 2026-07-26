@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sos_widget_title">ക്വിക്ക് SOS</string>
+    <string name="sos_widget_subtitle">AlertStream തുറക്കുക</string>
+    <string name="sos_widget_description">ക്വിക്ക് SOS നിയന്ത്രണത്തിൽ AlertStream തുറക്കുക</string>
+</resources>

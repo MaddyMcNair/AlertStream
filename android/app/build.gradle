@@ -1,0 +1,50 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.facebook.react")
+}
+
+apply from: project(":react-native-config").projectDir.getPath() + "/dotenv.gradle"
+
+react {
+    autolinkLibrariesWithApp()
+    // Android Studio's Run button must produce a standalone app that does not require Metro.
+    debuggableVariants = []
+}
+
+android {
+    namespace "com.alertstream.mobile"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.alertstream.mobile"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+        staging {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ["release"]
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation("org.webkit:android-jsc:+")
+    }
+}
