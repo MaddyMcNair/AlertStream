@@ -8,8 +8,8 @@ The application is designed for stressful, low-connectivity situations. It uses 
 
 ## App Preview
 
-| Victim emergency interface | Receiver dispatch interface |
-| --- | --- |
+| Victim emergency interface | 
+| --- |
 | <img src="alertstream-final.png" alt="AlertStream victim emergency interface" width="320"> |
 
 ## The Problem
